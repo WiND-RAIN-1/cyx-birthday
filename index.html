@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>祝 CYX 生日快乐 ✨</title>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --pink-text: #e34179;
+      --ink-dark: #352732;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #140814;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overscroll-behavior: none;
+    }
+
+    /* 持续存在的左上角 CYX 专属徽章 */
+    #cyx-corner-badge {
+      position: fixed;
+      top: max(14px, calc(var(--safe-top) + 10px));
+      left: 16px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px 7px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(235, 114, 162, 0.36);
+      box-shadow: 0 6px 20px rgba(220, 74, 130, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #d63b74;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      transition: background 0.8s ease, border-color 0.8s ease, color 0.8s ease, box-shadow 0.8s ease;
+      pointer-events: none;
+    }
+
+    #cyx-corner-badge svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    #cyx-corner-badge.is-starry {
+      background: rgba(13, 17, 42, 0.62);
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #f4e8ff;
+      box-shadow: 0 0 22px rgba(99, 102, 241, 0.38);
+    }
+
+    /* 第一幕：浅粉爱心祝福屏 */
+    #scene-heart {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #fff6fa 0%, #ffdbe9 40%, #f8c1dd 76%, #efa9cf 100%);
+      transition: opacity 0.85s ease;
+      z-index: 20;
+    }
+
+    #scene-heart.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 视频开头 00:00 -> 00:01 紫粉暗晕亮起效果 */
+    #intro-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(126, 44, 108, 0.25) 0%, rgba(42, 12, 46, 0.82) 100%);
+      pointer-events: none;
+      z-index: 50;
+      animation: introFade 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes introFade {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* 背景漂浮微光点 */
+    .ambient-sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .ambient-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 196, 224, 0.4) 55%, transparent 100%);
+      animation: floatDot var(--dur, 7s) ease-in-out infinite alternate;
+      opacity: 0.65;
+    }
+
+    @keyframes floatDot {
+      0% { transform: translateY(0px) scale(0.85); opacity: 0.4; }
+      100% { transform: translateY(-22px) scale(1.2); opacity: 0.85; }
+    }
+
+    /* 手写艺术感底字 */
+    #calligraphy-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 5dvh;
+      pointer-events: none;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .calligraphy-zh {
+      font-family: "STKaiti", "KaiTi", "Kaiti SC", "DFKai-SB", "BiauKai", "Songti SC", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(54px, 14vw, 124px);
+      line-height: 1.08;
+      letter-spacing: 0.08em;
+      color: rgba(230, 56, 118, 0.86);
+      text-shadow:
+        0 4px 22px rgba(255, 255, 255, 0.72),
+        0 8px 30px rgba(230, 56, 118, 0.22);
+      transform: rotate(-3deg);
+    }
+
+    .calligraphy-swash {
+      width: clamp(190px, 46vw, 420px);
+      height: auto;
+      margin-top: -6px;
+      opacity: 0.78;
+    }
+
+    .calligraphy-en {
+      font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", "Apple Chancery", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(22px, 5.2vw, 52px);
+      letter-spacing: 0.04em;
+      color: rgba(226, 68, 128, 0.68);
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.7);
+      margin-top: -2px;
+      transform: rotate(-2deg);
+    }
+
+    /* 爱心小卡片容器 */
+    #heart-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .wish-mini-card {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--card-border, #f5c3d6);
+      background: var(--card-bg, #fff);
+      color: var(--ink-dark);
+      font-weight: 600;
+      line-height: 1.25;
+      box-shadow:
+        0 5px 16px rgba(155, 62, 108, 0.12),
+        0 1px 0 rgba(255, 255, 255, 0.85) inset;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.45) rotate(var(--rot, 0deg));
+      transition:
+        opacity 0.42s ease,
+        transform 0.56s cubic-bezier(0.22, 1.32, 0.36, 1),
+        left 0.35s ease,
+        top 0.35s ease;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    .wish-mini-card.is-visible {
+      opacity: 0.96;
+      transform: translate3d(0, 0, 0) scale(1) rotate(var(--rot, 0deg));
+    }
+
+    .wish-mini-card.is-dispersing {
+      opacity: 0;
+      transform: translate3d(0, -18px, 0) scale(0.75) rotate(var(--rot, 0deg));
+      transition: opacity 0.5s ease, transform 0.6s ease;
+    }
+
+    /* 居中主祝福卡 */
+    #center-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(84vw, 336px);
+      padding: 24px 22px 22px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 18px 48px rgba(196, 60, 118, 0.22),
+        0 0 0 6px rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -48%) scale(0.76);
+      transition:
+        opacity 0.55s ease,
+        transform 0.68s cubic-bezier(0.22, 1.28, 0.36, 1),
+        box-shadow 0.55s ease;
+    }
+
+    #center-card.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -52%) scale(1);
+    }
+
+    #center-card.is-glow-transition {
+      box-shadow:
+        0 0 58px rgba(244, 114, 182, 0.82),
+        0 0 110px rgba(168, 85, 247, 0.65);
+      transform: translate(-50%, -52%) scale(1.04);
+    }
+
+    .wax-seal-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: -6px;
+      margin-bottom: 10px;
+    }
+
+    #cyx-wax-seal {
+      width: 66px;
+      height: 66px;
+      filter: drop-shadow(0 6px 12px rgba(217, 70, 122, 0.25));
+    }
+
+    .center-title {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 5.4vw, 27px);
+      font-weight: 800;
+      color: #df3a74;
+      letter-spacing: 0.03em;
+    }
+
+    .center-subtitle {
+      margin: 0 0 12px;
+      font-size: clamp(13.5px, 3.5vw, 15px);
+      line-height: 1.65;
+      color: #5d4756;
+    }
+
+    .center-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff0f6, #f5efff);
+      border: 1px solid rgba(223, 58, 116, 0.2);
+      color: #b43c7a;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* 底部跳过提示与 CTA 按钮 */
+    #skip-hint {
+      position: absolute;
+      bottom: max(22px, calc(var(--safe-bottom) + 18px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.56);
+      color: #9e426c;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      white-space: nowrap;
+    }
+
+    #skip-hint.is-hidden {
+      opacity: 0;
+    }
+
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        opacity 0.45s ease,
+        transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1),
+        box-shadow 0.3s ease;
+    }
+
+    .cta-pill:active {
+      transform: scale(0.96);
+    }
+
+    #btn-enter-starry {
+      position: absolute;
+      bottom: max(20px, calc(var(--safe-bottom) + 16px));
+      left: 50%;
+      transform: translate(-50%, 18px) scale(0.92);
+      z-index: 35;
+      background: linear-gradient(135deg, #1b1635 0%, #31255e 55%, #482e78 100%);
+      color: #fff6fc;
+      border: 1px solid rgba(255, 214, 240, 0.35);
+      box-shadow:
+        0 10px 28px rgba(34, 20, 66, 0.36),
+        0 0 22px rgba(236, 72, 153, 0.28);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #btn-enter-starry.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    #btn-enter-starry.is-visible:hover {
+      transform: translate(-50%, -2px) scale(1.03);
+      box-shadow:
+        0 14px 34px rgba(34, 20, 66, 0.45),
+        0 0 28px rgba(236, 72, 153, 0.45);
+    }
+
+    /* 转场黑幕遮罩 */
+    #starry-transition-curtain {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, #150c2b 0%, #03040b 75%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+      transition: opacity 0.8s ease;
+    }
+
+    #starry-transition-curtain.is-active {
+      opacity: 1;
+    }
+
+    /* 第二幕：暗夜星空 3D 粒子蛋糕 */
+    #scene-starry {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      background: radial-gradient(circle at 50% 45%, #0c1029 0%, #050714 55%, #020308 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+      z-index: 25;
+    }
+
+    #scene-starry.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #starry-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #starry-canvas:active {
+      cursor: grabbing;
+    }
+
+    #drag-hint {
+      position: fixed;
+      top: max(16px, calc(var(--safe-top) + 12px));
+      right: 16px;
+      z-index: 50;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(15, 20, 48, 0.6);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      color: rgba(226, 232, 255, 0.9);
+      font-size: 12px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    #drag-hint.is-visible {
+      opacity: 1;
+    }
+
+    #btn-blow-candle {
+      position: fixed;
+      bottom: max(22px, calc(var(--safe-bottom) + 16px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: linear-gradient(135deg, #4338ca 0%, #7c3aed 55%, #db2777 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        0 10px 30px rgba(124, 58, 237, 0.42),
+        0 0 24px rgba(236, 72, 153, 0.35);
+    }
+
+    #btn-blow-candle:hover {
+      transform: translateX(-50%) translateY(-2px) scale(1.03);
+    }
+
+    #btn-blow-candle.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(14px) scale(0.92);
+    }
+
+    /* 吹灭蜡烛后的 CYX 惊喜彩蛋卡 */
+    #wish-card {
+      position: fixed;
+      top: max(54px, calc(var(--safe-top) + 48px));
+      left: 50%;
+      width: min(88vw, 356px);
+      padding: 14px 16px 14px;
+      border-radius: 22px;
+      background: rgba(10, 14, 34, 0.78);
+      border: 1px solid rgba(196, 181, 253, 0.42);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.52),
+        0 0 34px rgba(139, 92, 246, 0.25);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #f8fafc;
+      text-align: center;
+      z-index: 55;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(-12px) scale(0.92);
+      transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    #wish-card.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    @media (min-width: 1024px) {
+      #wish-card {
+        top: 24px;
+        right: 24px;
+        left: auto;
+        width: 348px;
+        padding: 18px 20px 16px;
+        transform: translateY(-12px) scale(0.94);
+      }
+      #wish-card.is-visible {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .wish-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(253, 224, 71, 0.4);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .wish-card-title {
+      margin: 0 0 8px;
+      font-size: clamp(17px, 4.4vw, 21px);
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .wish-title-grad {
+      background: linear-gradient(90deg, #fef08a 0%, #f9a8d4 52%, #a5f3fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .wish-card-body {
+      margin: 0 0 14px;
+      font-size: clamp(13px, 3.4vw, 14.5px);
+      line-height: 1.65;
+      color: rgba(241, 245, 249, 0.92);
+    }
+
+    .wish-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-action-btn {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .mini-action-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .mini-action-btn:active {
+      transform: scale(0.95);
+    }
+
+    .mini-action-btn.primary {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(244, 114, 182, 0.28));
+      border-color: rgba(253, 224, 71, 0.45);
+      color: #fef3c7;
+    }
+
+    #firework-tap-tip {
+      position: fixed;
+      bottom: max(18px, calc(var(--safe-bottom) + 12px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 20, 48, 0.55);
+      color: rgba(226, 232, 255, 0.8);
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      white-space: nowrap;
+    }
+
+    #firework-tap-tip.is-visible {
+      opacity: 1;
+    }
+
+    @media (max-width: 639px) {
+      #cyx-corner-badge {
+        padding: 6px 12px 6px 9px;
+        font-size: 12px;
+      }
+      #center-card {
+        padding: 20px 18px 18px;
+      }
+      #cyx-wax-seal {
+        width: 58px;
+        height: 58px;
+      }
+      #wish-card {
+        padding: 15px 16px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部专属 CYX 标识徽章 -->
+  <div id="cyx-corner-badge" aria-label="CYX 专属生日标识">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="cornerSparkGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f472b6" />
+          <stop offset="55%" stop-color="#a855f7" />
+          <stop offset="100%" stop-color="#f59e0b" />
+        </linearGradient>
+      </defs>
+      <circle cx="16" cy="16" r="14" stroke="url(#cornerSparkGrad)" stroke-width="1.8" opacity="0.7" />
+      <path d="M16 4.5L18.2 13.8L27.5 16L18.2 18.2L16 27.5L13.8 18.2L4.5 16L13.8 13.8L16 4.5Z" fill="url(#cornerSparkGrad)" />
+      <circle cx="16" cy="16" r="2.2" fill="#ffffff" />
+      <text x="16" y="29" text-anchor="middle" font-size="3.2" fill="currentColor" opacity="0.01">CYX</text>
+    </svg>
+    <span>✦ CYX</span>
+  </div>
+
+  <!-- 幕间转场暗夜渐变幕 -->
+  <div id="starry-transition-curtain" aria-hidden="true"></div>
+
+  <!-- 第一幕：浅粉爱心祝福屏 -->
+  <main id="scene-heart" aria-label="给 CYX 的生日祝福爱心屏">
+    <div id="intro-vignette" aria-hidden="true"></div>
+    <div class="ambient-sparkles" id="ambient-sparkles" aria-hidden="true"></div>
+
+    <div id="calligraphy-bg" aria-hidden="true">
+      <div class="calligraphy-zh">生日快乐</div>
+      <svg class="calligraphy-swash" viewBox="0 0 400 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 18C105 6 265 4 378 21" stroke="#e4487b" stroke-width="4.2" stroke-linecap="round" opacity="0.65" />
+        <path d="M90 25C175 18 260 19 325 25" stroke="#f472b6" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+      </svg>
+      <div class="calligraphy-en">Happy Birthday · CYX</div>
+    </div>
+
+    <div id="heart-layer"></div>
+
+    <section id="center-card" aria-live="polite">
+      <div class="wax-seal-wrap">
+        <svg id="cyx-wax-seal" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CYX 专属星芒火漆徽章">
+          <defs>
+            <radialGradient id="sealGrad" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#ffe8f1" />
+              <stop offset="42%" stop-color="#f472b6" />
+              <stop offset="100%" stop-color="#be185d" />
+            </radialGradient>
+            <linearGradient id="goldRim" x1="10" y1="10" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef3c7" />
+              <stop offset="50%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#fde68a" />
+            </linearGradient>
+          </defs>
+          <path d="M40 4L46.5 9.2L54.8 7.5L58.4 15.1L66.8 16.8L67.3 25.3L74.5 29.8L71.7 37.8L76.4 44.8L70.8 51.1L72.1 59.5L64.4 62.6L62.3 70.9L53.8 71.1L48.9 78L40.9 74.9L33.7 79L28 72.7L19.6 73.6L16.9 65.6L8.7 63.1L9.2 54.6L2.4 49.4L5.9 41.6L1.9 34.1L8.4 28.6L7.9 20.1L15.9 17.9L18.8 9.9L27.2 10.6L32.6 4.1L40 4Z" fill="url(#sealGrad)" stroke="url(#goldRim)" stroke-width="1.6" />
+          <circle cx="40" cy="41" r="24.5" stroke="#fff5f8" stroke-width="1.4" stroke-dasharray="3 2.5" opacity="0.88" />
+          <circle cx="40" cy="41" r="20.5" fill="rgba(255, 255, 255, 0.14)" stroke="rgba(255, 240, 246, 0.65)" stroke-width="1" />
+          <path d="M40 22L41.4 25.4L44.8 26.8L41.4 28.2L40 31.6L38.6 28.2L35.2 26.8L38.6 25.4L40 22Z" fill="#fef3c7" />
+          <path d="M40 50.5L41.1 53L43.6 54.1L41.1 55.2L40 57.7L38.9 55.2L36.4 54.1L38.9 53L40 50.5Z" fill="#fef3c7" />
+          <text x="40" y="45" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-weight="800" font-size="14.5" letter-spacing="1.6">CYX</text>
+        </svg>
+      </div>
+      <h1 class="center-title" id="center-title">CYX，生日快乐 ✨</h1>
+      <p class="center-subtitle" id="center-subtitle"></p>
+      <span class="center-tag">✦ FOR MY FRIEND CYX ✦</span>
+    </section>
+
+    <div id="skip-hint">✨ 正在为你拼出祝福爱心…轻点屏幕可加速</div>
+
+    <button id="btn-enter-starry" class="cta-pill" type="button">🎂 进入星空许愿~</button>
+  </main>
+
+  <!-- 第二幕：暗夜星空 3D 粒子蛋糕 -->
+  <section id="scene-starry" aria-label="CYX 星空 3D 粒子蛋糕" aria-hidden="true">
+    <canvas id="starry-canvas"></canvas>
+    <div id="drag-hint">👆 拖动旋转蛋糕 · 点击星空放烟花</div>
+
+    <div id="wish-card" aria-live="polite">
+      <div class="wish-card-badge">✦ CYX BIRTHDAY WISH ✦</div>
+      <h2 class="wish-card-title"><span id="wish-card-title" class="wish-title-grad"></span> <span aria-hidden="true">✨</span></h2>
+      <p class="wish-card-body" id="wish-card-body"></p>
+      <div class="wish-card-actions">
+        <button id="btn-relight" class="mini-action-btn primary" type="button">🕯️ 再点一次蜡烛</button>
+        <button id="btn-replay" class="mini-action-btn" type="button">↺ 重温爱心屏</button>
+      </div>
+    </div>
+
+    <button id="btn-blow-candle" class="cta-pill" type="button">✨ 许愿 · 吹灭蜡烛</button>
+    <div id="firework-tap-tip">🎆 点击星空任意位置可继续放烟花</div>
+  </section>
+
+  <script>
+    /* __CORE_START__ */
+    const CONFIG = {
+      name: 'CYX',
+      lowerName: 'cyx',
+      pageTitle: '祝 CYX 生日快乐 ✨',
+      mainHeadline: 'CYX，生日快乐 ✨',
+      mainSubtitle: '愿你新的一岁眼里有星光、口袋有余粮，烦恼统统清零，每天都开开心心、自在发光！',
+      enterButtonText: '🎂 进入星空许愿~',
+      wishButtonText: '✨ 许愿 · 吹灭蜡烛',
+      relightButtonText: '🕯️ 再点一次蜡烛',
+      replayButtonText: '↺ 重温爱心屏',
+      wishCardTitle: '给 CYX 的星空彩蛋',
+      wishCardBody: '蜡烛已经替 cyx 收下全部愿望啦！祝你新的一岁顺风顺水、好运暴击，想去的远方都能抵达，身边的朋友一直都在！',
+      blessings: [
+        '祝 cyx 生日快乐，天天好心情！',
+        '新的一岁，快乐加倍 ✨',
+        'CYX 今天要超级开心呀！',
+        '愿你每天都有小确幸',
+        '吃嘛嘛香，熬夜不长痘！',
+        '钱包鼓鼓，烦恼清零 💸',
+        '祝 cyx 好运常伴左右',
+        '永远自在热烈，闪闪发光',
+        '所遇皆美好，所行化坦途',
+        '今天是 cyx 的主场日 🎂',
+        '每一岁都奔走在热爱里',
+        '不慌不忙，按时发光 ⭐',
+        '暴富暴美，快乐不打烊！',
+        '多喜乐，常安宁，少烦忧',
+        'CYX 冲呀，前程似锦！',
+        '奶茶不胖，睡个好觉 🧋',
+        '所有期待都有回响',
+        '愿你眼里总有笑意',
+        '和喜欢的一切撞个满怀',
+        '祝 cyx 岁岁平安顺遂',
+        '生活明朗，万物可爱 🌸',
+        '每天都要元气满满哦',
+        'CYX 的愿望通通实现！',
+        '心情永远像晴天一样好 ☀️',
+        '好事都在排队来找你',
+        '愿你做自己世界的大明星',
+        '少点加班，多点快乐时光',
+        '保持热爱，永远少年感 ✨',
+        '祝 cyx 一路都有好风景',
+        '开心最重要，其它靠边站',
+        '今天的蛋糕只甜不长肉 🍰',
+        '健康平安，万事胜意',
+        '你的笑超有感染力！',
+        'CYX 值得所有偏爱与好运',
+        '新的一岁继续酷下去 😎',
+        '朋友永远是你的后盾！',
+        '愿望虽多，全都会实现',
+        '把所有坏情绪都丢掉 🎈',
+        '祝 cyx 快乐不止生日这一天',
+        '下一站，继续闪耀吧 CYX！'
+      ]
+    };
+
+    const CARD_PALETTES = [
+      { bg: '#e3f9ed', border: '#bae8cf' },
+      { bg: '#e2f2ff', border: '#badbfa' },
+      { bg: '#efe6ff', border: '#d6c1fa' },
+      { bg: '#fff8db', border: '#f2dea0' },
+      { bg: '#ffe7ef', border: '#f7bfd2' }
+    ];
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function computeHeartLayout(count, vw, vh) {
+      const safeW = Math.max(320, Number(vw) || 390);
+      const safeH = Math.max(480, Number(vh) || 844);
+      const isMobile = safeW < 640;
+
+      const cardW = isMobile
+        ? Math.round(clamp(safeW * 0.255, 82, 114))
+        : Math.round(clamp(safeW * 0.114, 120, 156));
+      const cardH = isMobile
+        ? Math.round(clamp(cardW * 0.34, 29, 39))
+        : Math.round(clamp(cardW * 0.30, 38, 46));
+      const fontSize = isMobile ? (safeW < 380 ? 10.5 : 11.2) : 12.5;
+
+      const padX = 8;
+      const topSafe = Math.max(54, Math.round(safeH * 0.08));
+      const bottomSafe = Math.max(92, Math.round(safeH * 0.135));
+
+      const availW = Math.max(60, safeW - padX * 2 - cardW);
+      const availH = Math.max(60, safeH - topSafe - bottomSafe - cardH);
+
+      // 经典心形参数方程边界: hx in [-16, 16], hy in [-11.95, 17]
+      const scaleXBase = (availW * 0.92) / 32;
+      const scaleYBase = (availH * 0.92) / 29;
+      const scaleX = Math.min(scaleXBase, scaleYBase);
+      const scaleY = isMobile ? Math.min(scaleYBase, scaleX * 1.18) : scaleX;
+
+      const centerX = safeW / 2;
+      const heartMidY = 2.52;
+      const boxMidY = topSafe + availH / 2;
+
+      const positions = [];
+      const total = Math.max(1, count);
+      const startAngle = -0.14;
+
+      for (let i = 0; i < total; i++) {
+        // 从左上耳畔逆时针经心尖绕至右侧合拢，贴合参考视频弹出轨迹
+        const t = startAngle - (i / total) * (Math.PI * 2);
+        const s = Math.sin(t);
+        const hx = 16 * s * s * s;
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+        const rawX = centerX + hx * scaleX - cardW / 2;
+        const rawY = boxMidY + (hy - heartMidY) * scaleY - cardH / 2;
+
+        const x = Math.round(clamp(rawX, padX, safeW - padX - cardW));
+        const y = Math.round(clamp(rawY, topSafe, safeH - bottomSafe - cardH));
+        const rot = Number((Math.sin(i * 1.73) * 4.5).toFixed(2));
+        const paletteIdx = i % CARD_PALETTES.length;
+        const text = CONFIG.blessings[i % CONFIG.blessings.length];
+
+        positions.push({ x, y, rot, paletteIdx, text });
+      }
+
+      return { cardW, cardH, fontSize, positions };
+    }
+
+    function project3D(x, y, z, rotX, rotY, fov, cx, cy, scale) {
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+
+      const safeFov = Math.max(120, Number(fov) || 520);
+      const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+      const rawDepth = safeFov + z2;
+      const minNear = 40;
+      const visible = rawDepth > minNear;
+      const clampedDepth = Math.max(minNear, rawDepth);
+      const pScale = (safeFov / clampedDepth) * safeScale;
+
+      return {
+        sx: cx + x1 * pScale,
+        sy: cy + y2 * pScale,
+        depth: z2,
+        pScale,
+        visible
+      };
+    }
+
+    function createSeededRng(seed) {
+      let state = (seed >>> 0) || 1;
+      return function nextRandom() {
+        state = (1664525 * state + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+    }
+
+    function sampleCyxDotMatrix() {
+      const glyphs = {
+        C: [
+          '001111110',
+          '011111111',
+          '111000011',
+          '110000000',
+          '110000000',
+          '110000000',
+          '110000000',
+          '110000000',
+          '111000011',
+          '011111111',
+          '001111110'
+        ],
+        Y: [
+          '110000011',
+          '111000111',
+          '011101110',
+          '001111100',
+          '000111000',
+          '000111000',
+          '000111000',
+          '000111000',
+          '000111000',
+          '000111000',
+          '000111000'
+        ],
+        X: [
+          '110000011',
+          '111000111',
+          '011101110',
+          '001111100',
+          '000111000',
+          '000111000',
+          '001111100',
+          '011101110',
+          '111000111',
+          '110000011',
+          '110000011'
+        ],
+        STAR: [
+          '00000',
+          '00000',
+          '00100',
+          '00100',
+          '01110',
+          '11111',
+          '01110',
+          '00100',
+          '00100',
+          '00000',
+          '00000'
+        ]
+      };
+
+      const sequence = [
+        { key: 'C', w: 9 },
+        { key: 'STAR', w: 5 },
+        { key: 'Y', w: 9 },
+        { key: 'STAR', w: 5 },
+        { key: 'X', w: 9 }
+      ];
+      const gap = 3;
+      const totalCols = sequence.reduce((sum, g) => sum + g.w, 0) + gap * (sequence.length - 1);
+      const spacingX = 4.6;
+      const spacingY = 3.8;
+      const startX = -((totalCols - 1) * spacingX) / 2;
+      const baseY = -246;
+
+      const points = [];
+      let colCursor = 0;
+
+      for (const item of sequence) {
+        const rows = glyphs[item.key];
+        for (let r = 0; r < rows.length; r++) {
+          const row = rows[r];
+          for (let c = 0; c < row.length; c++) {
+            if (row[c] !== '1') continue;
+            const globalCol = colCursor + c;
+            const colNorm = globalCol / Math.max(1, totalCols - 1);
+            const px = startX + globalCol * spacingX;
+            const py = baseY + (r - 5) * spacingY;
+            const pz = -16 + px * px * 0.0005;
+            const isStar = item.key === 'STAR';
+            const sprite = isStar
+              ? 'pink'
+              : (colNorm < 0.34 ? 'cyan' : (colNorm < 0.67 ? 'gold' : 'violet'));
+
+            points.push({
+              x: px,
+              y: py,
+              z: pz,
+              size: isStar ? 2.8 : 2.95,
+              sprite,
+              glint: isStar ? (r === 5 && c === 2) : ((r + c) % 7 === 0),
+              isWing: false,
+              colNorm,
+              phase: globalCol * 0.25 + r * 0.35
+            });
+            points.push({
+              x: px,
+              y: py,
+              z: pz - 1.2,
+              size: 1.75,
+              sprite: 'white',
+              glint: false,
+              isWing: false,
+              colNorm,
+              phase: globalCol * 0.3 + r * 0.4
+            });
+          }
+        }
+        colCursor += item.w + gap;
+      }
+
+      // 两侧优雅流光星翼装饰，衬托 C ✦ Y ✦ X 皇冠文字
+      for (const dir of [-1, 1]) {
+        for (let i = 0; i < 14; i++) {
+          const t = i / 13;
+          const px = dir * (124 + t * 46);
+          const py = baseY + 6 - Math.sin(t * Math.PI * 0.85) * 18 - t * 6;
+          const pz = -14 + px * px * 0.0004;
+          points.push({
+            x: px,
+            y: py,
+            z: pz,
+            size: i === 13 ? 3.2 : (2.4 - t * 0.9),
+            sprite: i % 3 === 0 ? 'gold' : (i % 3 === 1 ? 'cyan' : 'pink'),
+            glint: i === 6 || i === 13,
+            isWing: true,
+            colNorm: dir < 0 ? 0.02 : 0.98,
+            phase: i * 0.55
+          });
+        }
+      }
+
+      return points;
+    }
+
+    function generateCakeParticles(options = {}) {
+      const isMobile = Boolean(options.isMobile);
+      const rng = createSeededRng(20261206);
+      const cakeParticles = [];
+      const ringParticles = [];
+      const candleParticles = [];
+
+      const addRingContour = (count, radius, y, sprite, size, alpha, role, glintEvery = 0) => {
+        for (let i = 0; i < count; i++) {
+          const angle = (i / count) * Math.PI * 2;
+          cakeParticles.push({
+            x: Math.cos(angle) * radius,
+            y,
+            z: Math.sin(angle) * radius,
+            size,
+            alpha,
+            sprite,
+            glint: glintEvery > 0 && i % glintEvery === 0,
+            phase: rng() * Math.PI * 2,
+            role
+          });
+        }
+      };
+
+      // 1. 底座星尘托盘光环
+      const platterCount1 = isMobile ? 64 : 115;
+      const platterCount2 = isMobile ? 56 : 105;
+      addRingContour(platterCount1, 212, 178, 'cyan', 2.4, 0.82, 'tier1', 8);
+      addRingContour(platterCount2, 232, 180, 'violet', 2.1, 0.65, 'tier1', 12);
+
+      // 2. 四层加厚皇家粒子蛋糕几何配置（占屏幕主视觉 >= 60%）
+      const tiers = [
+        {
+          role: 'tier1',
+          radius: 192,
+          bottomY: 174,
+          topY: 90,
+          wallCount: isMobile ? 310 : 580,
+          topCount: isMobile ? 50 : 90,
+          contourCount: isMobile ? 60 : 110,
+          garlandCount: isMobile ? 120 : 240,
+          garlandArches: 12,
+          garlandSprites: ['cyan', 'gold'],
+          wallSprites: ['blue', 'blue', 'violet', 'cyan']
+        },
+        {
+          role: 'tier2',
+          radius: 148,
+          bottomY: 90,
+          topY: 16,
+          wallCount: isMobile ? 225 : 420,
+          topCount: isMobile ? 35 : 65,
+          contourCount: isMobile ? 50 : 95,
+          garlandCount: isMobile ? 100 : 180,
+          garlandArches: 10,
+          garlandSprites: ['gold', 'pink'],
+          wallSprites: ['blue', 'violet', 'violet', 'cyan']
+        },
+        {
+          role: 'tier3',
+          radius: 108,
+          bottomY: 16,
+          topY: -50,
+          wallCount: isMobile ? 155 : 290,
+          topCount: isMobile ? 25 : 48,
+          contourCount: isMobile ? 40 : 82,
+          garlandCount: isMobile ? 80 : 130,
+          garlandArches: 8,
+          garlandSprites: ['cyan', 'white'],
+          wallSprites: ['violet', 'blue', 'cyan', 'pink']
+        },
+        {
+          role: 'tier4',
+          radius: 70,
+          bottomY: -50,
+          topY: -106,
+          wallCount: isMobile ? 95 : 175,
+          topCount: isMobile ? 25 : 48,
+          contourCount: isMobile ? 30 : 57,
+          garlandCount: 0,
+          garlandArches: 0,
+          garlandSprites: ['gold'],
+          wallSprites: ['violet', 'pink', 'gold', 'white']
+        }
+      ];
+
+      for (const tier of tiers) {
+        const height = tier.bottomY - tier.topY;
+
+        // 上下边缘饱满清晰轮廓线
+        const halfContour = Math.floor(tier.contourCount / 2);
+        addRingContour(halfContour, tier.radius + 0.6, tier.bottomY, 'cyan', 2.6, 0.92, tier.role, 8);
+        addRingContour(tier.contourCount - halfContour, tier.radius + 0.6, tier.topY, 'white', 2.7, 0.94, tier.role, 6);
+
+        // 柱面饱满星珠
+        const fluteSteps = tier.role === 'tier1' ? 24 : (tier.role === 'tier2' ? 20 : 16);
+        for (let i = 0; i < tier.wallCount; i++) {
+          const isFlute = i < tier.wallCount * 0.35;
+          const angle = isFlute
+            ? ((i % fluteSteps) / fluteSteps) * Math.PI * 2 + (rng() - 0.5) * 0.015
+            : rng() * Math.PI * 2;
+          const hRatio = rng();
+          const r = tier.radius + (rng() - 0.5) * 2.2;
+          const y = tier.bottomY - hRatio * height;
+          const sprite = tier.wallSprites[i % tier.wallSprites.length];
+          cakeParticles.push({
+            x: Math.cos(angle) * r,
+            y,
+            z: Math.sin(angle) * r,
+            size: isFlute ? 2.65 : (2.15 + rng() * 0.95),
+            alpha: isFlute ? 0.9 : (0.58 + rng() * 0.36),
+            sprite,
+            glint: isFlute && i % 11 === 0,
+            phase: rng() * Math.PI * 2,
+            role: tier.role
+          });
+        }
+
+        // 层顶平面星珠
+        for (let i = 0; i < tier.topCount; i++) {
+          const angle = rng() * Math.PI * 2;
+          const r = (0.3 + 0.7 * Math.sqrt(rng())) * (tier.radius - 2);
+          cakeParticles.push({
+            x: Math.cos(angle) * r,
+            y: tier.topY + (rng() - 0.5) * 1.4,
+            z: Math.sin(angle) * r,
+            size: 2.15 + rng() * 0.85,
+            alpha: 0.62 + rng() * 0.32,
+            sprite: i % 5 === 0 ? 'gold' : tier.wallSprites[i % tier.wallSprites.length],
+            glint: false,
+            phase: rng() * Math.PI * 2,
+            role: tier.role
+          });
+        }
+
+        // 垂坠星尘花环纹路
+        if (tier.garlandCount > 0) {
+          for (let i = 0; i < tier.garlandCount; i++) {
+            const angle = (i / tier.garlandCount) * Math.PI * 2;
+            const wave = Math.abs(Math.sin(angle * (tier.garlandArches / 2)));
+            const y = tier.topY + 8 + wave * (height * 0.62);
+            const r = tier.radius + 2.0;
+            cakeParticles.push({
+              x: Math.cos(angle) * r,
+              y,
+              z: Math.sin(angle) * r,
+              size: wave > 0.92 ? 3.25 : 2.45,
+              alpha: 0.94,
+              sprite: tier.garlandSprites[i % tier.garlandSprites.length],
+              glint: wave > 0.94 && i % 2 === 0,
+              phase: angle * 2,
+              role: 'garland'
+            });
+          }
+        }
+      }
+
+      // 3. 四层全环绕饱满奶油珍珠球
+      const creamRings = [
+        { count: 24, radius: 185, baseY: 87, perPuff: isMobile ? 4 : 6 },
+        { count: 18, radius: 142, baseY: 13, perPuff: isMobile ? 4 : 6 },
+        { count: 14, radius: 102, baseY: -53, perPuff: isMobile ? 4 : 6 },
+        { count: 10, radius: 64, baseY: -108, perPuff: isMobile ? 4 : 6 }
+      ];
+
+      for (const ring of creamRings) {
+        for (let i = 0; i < ring.count; i++) {
+          const angle = (i / ring.count) * Math.PI * 2;
+          const cx = Math.cos(angle) * ring.radius;
+          const cz = Math.sin(angle) * ring.radius;
+          for (let k = 0; k < ring.perPuff; k++) {
+            const theta = (k / Math.max(1, ring.perPuff - 1)) * Math.PI * 2 + rng() * 0.4;
+            const phi = rng() * Math.PI;
+            const pr = k === 0 ? 0 : 2.9;
+            cakeParticles.push({
+              x: cx + Math.sin(phi) * Math.cos(theta) * pr,
+              y: ring.baseY + Math.cos(phi) * pr * 0.85,
+              z: cz + Math.sin(phi) * Math.sin(theta) * pr,
+              size: k === 0 ? 3.7 : 2.2,
+              alpha: k === 0 ? 0.98 : 0.86,
+              sprite: 'white',
+              glint: k === 0,
+              phase: rng() * Math.PI * 2,
+              role: 'cream'
+            });
+          }
+        }
+      }
+
+      // 4. 五支皇家蜡烛冠（1 支居中主蜡烛 + 4 支环绕小蜡烛）
+      const candles = [
+        { x: 0, z: 0, baseY: -106, topY: -164, isHero: true }
+      ];
+      for (let i = 0; i < 4; i++) {
+        const a = Math.PI / 4 + (i * Math.PI) / 2;
+        candles.push({
+          x: Math.cos(a) * 36,
+          z: Math.sin(a) * 36,
+          baseY: -106,
+          topY: -144,
+          isHero: false
+        });
+      }
+
+      for (const cd of candles) {
+        const count = cd.isHero ? (isMobile ? 40 : 55) : (isMobile ? 16 : 25);
+        const radius = cd.isHero ? 5.4 : 3.8;
+        const height = cd.baseY - cd.topY;
+        for (let i = 0; i < count; i++) {
+          const hRatio = i / count;
+          const angle = hRatio * Math.PI * 10;
+          candleParticles.push({
+            x: cd.x + Math.cos(angle) * radius,
+            y: cd.baseY - hRatio * height,
+            z: cd.z + Math.sin(angle) * radius,
+            size: cd.isHero ? 2.6 : 2.2,
+            alpha: 0.92,
+            sprite: i % 4 === 0 ? 'gold' : 'white',
+            glint: i === count - 1,
+            phase: rng() * Math.PI * 2,
+            role: 'candle'
+          });
+        }
+      }
+
+      // 5. 双道倾斜银河星尘光环
+      const ringCount = isMobile ? 260 : 460;
+      const ringSprites = ['cyan', 'gold', 'pink', 'violet', 'white'];
+      for (let i = 0; i < ringCount; i++) {
+        const isFirstRing = i < ringCount * 0.55;
+        const angle = (i / ringCount) * Math.PI * 10 + rng() * 0.25;
+        const radius = isFirstRing ? (232 + rng() * 58) : (236 + rng() * 74);
+        const rx = Math.cos(angle) * radius;
+        const rz = Math.sin(angle) * radius;
+        const tiltSlope = isFirstRing ? 0.25 : -0.22;
+        const ry = (isFirstRing ? 30 : 48) + rx * tiltSlope + (rng() - 0.5) * 18;
+        ringParticles.push({
+          x: rx,
+          y: ry,
+          z: rz,
+          size: rng() > 0.86 ? 3.25 : (2.05 + rng() * 1.05),
+          alpha: 0.72 + rng() * 0.26,
+          sprite: ringSprites[i % ringSprites.length],
+          glint: rng() > 0.86,
+          phase: rng() * Math.PI * 2,
+          speed: isFirstRing ? 0.10 : -0.075,
+          role: 'ring'
+        });
+      }
+
+      return {
+        cakeParticles,
+        ringParticles,
+        candleParticles,
+        candles,
+        candleTopY: -164,
+        flameBaseY: -167
+      };
+    }
+
+    function createFireworkBurst(originX, originY, palette, isHeartBurst) {
+      const sparks = [];
+      const sprites = Array.isArray(palette) && palette.length > 0 ? palette : ['gold', 'pink', 'cyan', 'violet'];
+      const count = isHeartBurst ? 68 : 64;
+
+      for (let i = 0; i < count; i++) {
+        let vx;
+        let vy;
+        if (isHeartBurst) {
+          const t = (i / count) * Math.PI * 2;
+          const s = Math.sin(t);
+          const hx = 16 * s * s * s;
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          const speedScale = 0.13 + (i % 3) * 0.012;
+          vx = hx * speedScale;
+          vy = hy * speedScale;
+        } else {
+          const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+          const speed = 1.1 + Math.random() * 2.25;
+          vx = Math.cos(angle) * speed;
+          vy = Math.sin(angle) * speed;
+        }
+
+        sparks.push({
+          x: originX,
+          y: originY,
+          prevX: originX,
+          prevY: originY,
+          vx,
+          vy,
+          life: 1.0,
+          decay: 0.0045 + Math.random() * 0.0035,
+          size: 3.4 + Math.random() * 2.4,
+          glint: i % 4 === 0,
+          sprite: sprites[i % sprites.length]
+        });
+      }
+
+      return sparks;
+    }
+    /* __CORE_END__ */
+
+    (function initApp() {
+      const dom = {
+        badge: document.getElementById('cyx-corner-badge'),
+        curtain: document.getElementById('starry-transition-curtain'),
+        sceneHeart: document.getElementById('scene-heart'),
+        ambientSparkles: document.getElementById('ambient-sparkles'),
+        heartLayer: document.getElementById('heart-layer'),
+        centerCard: document.getElementById('center-card'),
+        centerTitle: document.getElementById('center-title'),
+        centerSubtitle: document.getElementById('center-subtitle'),
+        skipHint: document.getElementById('skip-hint'),
+        btnEnter: document.getElementById('btn-enter-starry'),
+        sceneStarry: document.getElementById('scene-starry'),
+        canvas: document.getElementById('starry-canvas'),
+        dragHint: document.getElementById('drag-hint'),
+        wishCard: document.getElementById('wish-card'),
+        wishCardTitle: document.getElementById('wish-card-title'),
+        wishCardBody: document.getElementById('wish-card-body'),
+        btnBlow: document.getElementById('btn-blow-candle'),
+        btnRelight: document.getElementById('btn-relight'),
+        btnReplay: document.getElementById('btn-replay'),
+        fireworkTip: document.getElementById('firework-tap-tip')
+      };
+
+      // 应用 CONFIG 文案
+      document.title = CONFIG.pageTitle;
+      dom.centerTitle.textContent = CONFIG.mainHeadline;
+      dom.centerSubtitle.textContent = CONFIG.mainSubtitle;
+      dom.btnEnter.textContent = CONFIG.enterButtonText;
+      dom.btnBlow.textContent = CONFIG.wishButtonText;
+      dom.btnRelight.textContent = CONFIG.relightButtonText;
+      dom.btnReplay.textContent = CONFIG.replayButtonText;
+      dom.wishCardTitle.textContent = CONFIG.wishCardTitle;
+      dom.wishCardBody.textContent = CONFIG.wishCardBody;
+
+      // 生成第一幕轻柔光斑
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'ambient-dot';
+        const size = 6 + (i % 5) * 4;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${(i * 19 + 7) % 94}%`;
+        dot.style.top = `${(i * 29 + 11) % 90}%`;
+        dot.style.setProperty('--dur', `${5 + (i % 5)}s`);
+        dot.style.animationDelay = `${(i % 6) * 0.4}s`;
+        dom.ambientSparkles.appendChild(dot);
+      }
+
+      const appState = {
+        scene: 'heart',
+        transitioning: false,
+        heartTimers: [],
+        heartCompleted: false,
+        cardNodes: [],
+        starryTimers: [],
+        wishCardTimer: null,
+        dragHintTimer: null,
+        rafId: null,
+        candleLit: true,
+        flameScale: 1,
+        hasDragged: false
+      };
+
+      function clearTimers(list) {
+        while (list.length > 0) {
+          clearTimeout(list.pop());
+        }
+      }
+
+      function buildHeartCards(immediate = false) {
+        clearTimers(appState.heartTimers);
+        dom.heartLayer.innerHTML = '';
+        appState.cardNodes = [];
+        appState.heartCompleted = false;
+
+        dom.centerCard.classList.remove('is-visible', 'is-glow-transition');
+        dom.btnEnter.classList.remove('is-visible');
+        dom.skipHint.classList.remove('is-hidden');
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const count = vw < 640 ? 34 : 40;
+        const layout = computeHeartLayout(count, vw, vh);
+
+        layout.positions.forEach((pos, idx) => {
+          const card = document.createElement('div');
+          card.className = 'wish-mini-card';
+          const pal = CARD_PALETTES[pos.paletteIdx];
+          card.style.width = `${layout.cardW}px`;
+          card.style.height = `${layout.cardH}px`;
+          card.style.left = `${pos.x}px`;
+          card.style.top = `${pos.y}px`;
+          card.style.fontSize = `${layout.fontSize}px`;
+          card.style.zIndex = String(10 + idx);
+          card.style.setProperty('--rot', `${pos.rot}deg`);
+          card.style.setProperty('--card-bg', pal.bg);
+          card.style.setProperty('--card-border', pal.border);
+          card.textContent = pos.text;
+          dom.heartLayer.appendChild(card);
+          appState.cardNodes.push(card);
+
+          if (immediate) {
+            card.classList.add('is-visible');
+          } else {
+            const t = setTimeout(() => {
+              card.classList.add('is-visible');
+            }, 380 + idx * 125);
+            appState.heartTimers.push(t);
+          }
+        });
+
+        if (immediate) {
+          revealCenterGreeting();
+        } else {
+          const doneDelay = 380 + layout.positions.length * 125 + 240;
+          appState.heartTimers.push(setTimeout(revealCenterGreeting, doneDelay));
+        }
+      }
+
+      function revealCenterGreeting() {
+        if (appState.heartCompleted || appState.scene !== 'heart') return;
+        appState.heartCompleted = true;
+        clearTimers(appState.heartTimers);
+        appState.cardNodes.forEach((card) => card.classList.add('is-visible'));
+        dom.skipHint.classList.add('is-hidden');
+        dom.centerCard.classList.add('is-visible');
+        dom.btnEnter.classList.add('is-visible');
+      }
+
+      function repositionHeartCards() {
+        if (appState.scene !== 'heart' || appState.cardNodes.length === 0) return;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const layout = computeHeartLayout(appState.cardNodes.length, vw, vh);
+        appState.cardNodes.forEach((card, idx) => {
+          const pos = layout.positions[idx];
+          if (!pos) return;
+          card.style.width = `${layout.cardW}px`;
+          card.style.height = `${layout.cardH}px`;
+          card.style.left = `${pos.x}px`;
+          card.style.top = `${pos.y}px`;
+          card.style.fontSize = `${layout.fontSize}px`;
+          card.style.setProperty('--rot', `${pos.rot}deg`);
+        });
+      }
+
+      // 第一幕：轻点屏幕任意非按钮区域可立即完成拼心
+      dom.sceneHeart.addEventListener('click', (e) => {
+        if (appState.scene !== 'heart' || appState.heartCompleted) return;
+        if (e.target.closest('#btn-enter-starry')) return;
+        revealCenterGreeting();
+      });
+
+      // --- 第二幕：Canvas 2D HiDPI 锐利矢量 3D 星空粒子引擎 ---
+      const ctx = dom.canvas.getContext('2d');
+      const STAR_COLORS = {
+        blue:   { fill: '#3b82f6', bright: '#93c5fd', core: '#eff6ff' },
+        violet: { fill: '#a855f7', bright: '#d8b4fe', core: '#faf5ff' },
+        cyan:   { fill: '#22d3ee', bright: '#a5f3fc', core: '#ffffff' },
+        gold:   { fill: '#facc15', bright: '#fef08a', core: '#ffffff' },
+        pink:   { fill: '#f472b6', bright: '#fbcfe8', core: '#ffffff' },
+        white:  { fill: '#e0f2fe', bright: '#ffffff', core: '#ffffff' }
+      };
+
+      // 仅用于 5 支烛火本身的微弱环境光晕（绝不用于蛋糕/星空/文字粒子）
+      const haloSprites = {};
+      function createCandleHalo(inner, outer) {
+        const c = document.createElement('canvas');
+        c.width = 48;
+        c.height = 48;
+        const gctx = c.getContext('2d');
+        const grad = gctx.createRadialGradient(24, 24, 1, 24, 24, 23);
+        grad.addColorStop(0, inner);
+        grad.addColorStop(0.5, outer);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        gctx.fillStyle = grad;
+        gctx.fillRect(0, 0, 48, 48);
+        return c;
+      }
+      haloSprites.gold = createCandleHalo('rgba(253, 224, 71, 0.55)', 'rgba(249, 115, 22, 0.16)');
+
+      function drawCrispStar(colorName, sx, sy, radius, alpha, useBright = false) {
+        const pal = STAR_COLORS[colorName] || STAR_COLORS.white;
+        const r = Math.max(0.65, radius);
+        ctx.globalAlpha = clamp(alpha, 0, 1);
+        ctx.fillStyle = useBright ? pal.bright : pal.fill;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+        if (r >= 1.55) {
+          ctx.fillStyle = pal.core;
+          ctx.beginPath();
+          ctx.arc(sx, sy, r * 0.48, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawVectorGlint(colorName, sx, sy, radius, alpha) {
+        const pal = STAR_COLORS[colorName] || STAR_COLORS.white;
+        const R = Math.max(2.6, radius * 2.1);
+        const w = Math.max(0.55, radius * 0.34);
+        ctx.globalAlpha = clamp(alpha, 0, 1);
+        ctx.fillStyle = pal.bright;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - R);
+        ctx.lineTo(sx + w, sy - w);
+        ctx.lineTo(sx + R, sy);
+        ctx.lineTo(sx + w, sy + w);
+        ctx.lineTo(sx, sy + R);
+        ctx.lineTo(sx - w, sy + w);
+        ctx.lineTo(sx - R, sy);
+        ctx.lineTo(sx - w, sy - w);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.max(0.9, radius * 0.45), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawFlameTeardrop(x, baseY, height, width, sway, fillColor) {
+        ctx.fillStyle = fillColor;
+        ctx.beginPath();
+        ctx.moveTo(x + sway, baseY - height);
+        ctx.quadraticCurveTo(x + width * 1.15 + sway * 0.35, baseY - height * 0.35, x, baseY);
+        ctx.quadraticCurveTo(x - width * 1.15 + sway * 0.35, baseY - height * 0.35, x + sway, baseY - height);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      const scene3D = {
+        vw: window.innerWidth,
+        vh: window.innerHeight,
+        dpr: 1,
+        isMobile: window.innerWidth < 640,
+        rotX: 0.18,
+        rotY: -0.18,
+        velX: 0,
+        velY: 0.0014,
+        dragging: false,
+        pointerId: null,
+        lastX: 0,
+        lastY: 0,
+        travelDist: 0,
+        cakeData: null,
+        cyxPoints: sampleCyxDotMatrix(),
+        bgStars: [],
+        shootingStars: [],
+        nextShootingStarAt: 2.2,
+        bokehDots: [],
+        flameSparks: [],
+        smokeParticles: [],
+        fireworkSparks: [],
+        flameHits: [],
+        time: 0
+      };
+
+      function initStarryGeometry() {
+        scene3D.vw = window.innerWidth;
+        scene3D.vh = window.innerHeight;
+        scene3D.dpr = Math.min(window.devicePixelRatio || 1, 3);
+        scene3D.isMobile = scene3D.vw < 640;
+
+        dom.canvas.width = Math.round(scene3D.vw * scene3D.dpr);
+        dom.canvas.height = Math.round(scene3D.vh * scene3D.dpr);
+        ctx.setTransform(scene3D.dpr, 0, 0, scene3D.dpr, 0, 0);
+
+        scene3D.cakeData = generateCakeParticles({ isMobile: scene3D.isMobile });
+
+        const starCount = scene3D.isMobile ? 200 : 340;
+        const starPalette = ['white', 'cyan', 'violet', 'gold', 'pink'];
+        scene3D.bgStars = Array.from({ length: starCount }, (_, i) => {
+          const isMilkyWay = i < starCount * 0.45;
+          let x;
+          let y;
+          if (isMilkyWay) {
+            const u = Math.random();
+            const bandCenterY = (1 - u * 0.78) * scene3D.vh * 0.85;
+            const spread = (Math.random() - 0.5) * scene3D.vh * 0.34;
+            x = u * scene3D.vw;
+            y = clamp(bandCenterY + spread, 4, scene3D.vh - 4);
+          } else {
+            x = Math.random() * scene3D.vw;
+            y = Math.random() * scene3D.vh;
+          }
+          const roll = i % 10;
+          const isHeroGlint = roll === 0;
+          const isBright = !isHeroGlint && roll <= 3;
+          return {
+            x,
+            y,
+            dx: (Math.random() - 0.5) * 0.08,
+            dy: (Math.random() - 0.5) * 0.05,
+            size: isHeroGlint ? (2.0 + Math.random() * 1.1) : (isBright ? (1.5 + Math.random() * 0.9) : (0.85 + Math.random() * 0.75)),
+            phase: Math.random() * Math.PI * 2,
+            speed: isHeroGlint || isBright ? (1.6 + Math.random() * 2.2) : (0.9 + Math.random() * 1.4),
+            glint: isHeroGlint,
+            bright: isBright,
+            sprite: starPalette[i % starPalette.length]
+          };
+        });
+
+        // 轻量清晰前景星尘（彻底去除模糊大光斑）
+        const dustCount = scene3D.isMobile ? 22 : 36;
+        const dustPalette = ['cyan', 'pink', 'gold', 'violet'];
+        scene3D.bokehDots = Array.from({ length: dustCount }, (_, i) => ({
+          x: (Math.random() - 0.5) * 480,
+          y: (Math.random() - 0.5) * 380,
+          z: (Math.random() - 0.5) * 400,
+          size: 1.0 + Math.random() * 0.7,
+          glint: i % 5 === 0,
+          sprite: dustPalette[i % dustPalette.length],
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function spawnFlameSpark(candle) {
+        if (scene3D.flameSparks.length > 52) return;
+        scene3D.flameSparks.push({
+          x: candle.x + (Math.random() - 0.5) * 6,
+          y: candle.topY - 12 - Math.random() * 8,
+          z: candle.z + (Math.random() - 0.5) * 6,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -(0.75 + Math.random() * 0.95),
+          vz: (Math.random() - 0.5) * 0.35,
+          life: 1,
+          decay: 0.016 + Math.random() * 0.012,
+          size: candle.isHero ? (1.8 + Math.random() * 1.4) : (1.3 + Math.random() * 1.0),
+          sprite: Math.random() > 0.35 ? 'gold' : 'white'
+        });
+      }
+
+      function spawnBlowSmoke(candles) {
+        for (const cd of candles) {
+          const smokeCount = cd.isHero ? 18 : 8;
+          for (let i = 0; i < smokeCount; i++) {
+            scene3D.smokeParticles.push({
+              x: cd.x + (Math.random() - 0.5) * 7,
+              y: cd.topY - 6 - Math.random() * 10,
+              z: cd.z + (Math.random() - 0.5) * 7,
+              vx: (Math.random() - 0.5) * 0.42,
+              vy: -(0.75 + Math.random() * 1.15),
+              vz: (Math.random() - 0.5) * 0.42,
+              life: 1,
+              decay: 0.012 + Math.random() * 0.008,
+              size: 3.4 + Math.random() * 3.2,
+              sprite: i % 3 === 0 ? 'violet' : 'white'
+            });
+          }
+        }
+      }
+
+      function launchFireworkShow() {
+        const w = scene3D.vw;
+        const h = scene3D.vh;
+        const spots = [
+          { x: w * 0.24, y: h * 0.24, delay: 120, heart: false, pal: ['gold', 'pink', 'white'] },
+          { x: w * 0.76, y: h * 0.22, delay: 750, heart: false, pal: ['cyan', 'violet', 'white'] },
+          { x: w * 0.50, y: h * 0.26, delay: 1450, heart: true, pal: ['pink', 'gold'] },
+          { x: w * 0.20, y: h * 0.44, delay: 2250, heart: false, pal: ['cyan', 'gold', 'pink'] },
+          { x: w * 0.80, y: h * 0.42, delay: 3100, heart: false, pal: ['violet', 'pink', 'gold'] },
+          { x: w * 0.50, y: h * 0.18, delay: 4000, heart: false, pal: ['gold', 'cyan', 'pink', 'white'] }
+        ];
+
+        spots.forEach((spot) => {
+          const timer = setTimeout(() => {
+            if (appState.scene !== 'starry') return;
+            const burst = createFireworkBurst(spot.x, spot.y, spot.pal, spot.heart);
+            scene3D.fireworkSparks.push(...burst);
+          }, spot.delay);
+          appState.starryTimers.push(timer);
+        });
+      }
+
+      function renderStarryFrame() {
+        if (appState.scene !== 'starry') return;
+        scene3D.time += 0.016;
+        const t = scene3D.time;
+        const w = scene3D.vw;
+        const h = scene3D.vh;
+
+        // 1. 惯性与柔和自转
+        if (!scene3D.dragging) {
+          scene3D.rotY += scene3D.velY;
+          scene3D.rotX += scene3D.velX;
+          scene3D.velX *= 0.94;
+          scene3D.velY += (0.0014 - scene3D.velY) * 0.035;
+          scene3D.rotX = clamp(scene3D.rotX, -0.34, 0.54);
+        }
+
+        // 2. 深邃星空与银河星云背景
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        const skyGrad = ctx.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
+        skyGrad.addColorStop(0, '#070c26');
+        skyGrad.addColorStop(0.52, '#030513');
+        skyGrad.addColorStop(1, '#010208');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // 对角银河微光带
+        const mwGrad = ctx.createLinearGradient(0, h * 0.82, w, h * 0.12);
+        mwGrad.addColorStop(0, 'rgba(56, 189, 248, 0.03)');
+        mwGrad.addColorStop(0.45, 'rgba(99, 102, 241, 0.09)');
+        mwGrad.addColorStop(0.75, 'rgba(168, 85, 247, 0.07)');
+        mwGrad.addColorStop(1, 'rgba(3, 5, 19, 0)');
+        ctx.fillStyle = mwGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = scene3D.isMobile ? h * 0.53 : h * 0.48;
+        const scaleFactor = scene3D.isMobile
+          ? clamp(Math.min(w / 495, h / 760), 0.68, 0.94)
+          : clamp(Math.min(w / 620, h / 675), 0.90, 1.24);
+        const fov = 900;
+
+        // 蛋糕底盘微晕（极轻微，不糊粒子）
+        const nebulaGrad = ctx.createRadialGradient(cx, cy + 24 * scaleFactor, 16, cx, cy + 24 * scaleFactor, 320 * scaleFactor);
+        nebulaGrad.addColorStop(0, 'rgba(67, 56, 202, 0.14)');
+        nebulaGrad.addColorStop(0.55, 'rgba(109, 40, 217, 0.05)');
+        nebulaGrad.addColorStop(1, 'rgba(3, 4, 11, 0)');
+        ctx.fillStyle = nebulaGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // 3. 高清矢量闪烁星空粒子 + 锐利流星
+        for (const star of scene3D.bgStars) {
+          star.x = (star.x + star.dx + w) % w;
+          star.y = (star.y + star.dy + h) % h;
+          const wave = Math.pow(0.5 + 0.5 * Math.sin(t * star.speed + star.phase), star.glint || star.bright ? 1.8 : 1.2);
+          const twinkle = star.glint ? (0.20 + 0.80 * wave) : (star.bright ? (0.16 + 0.82 * wave) : (0.22 + 0.58 * wave));
+          if (star.glint) {
+            drawVectorGlint(star.sprite, star.x, star.y, star.size * (0.75 + 0.5 * wave), twinkle);
+          } else {
+            drawCrispStar(star.sprite, star.x, star.y, star.size * (0.58 + 0.25 * wave), twinkle, star.bright);
+          }
+        }
+
+        if (t >= scene3D.nextShootingStarAt && scene3D.shootingStars.length < 2) {
+          scene3D.nextShootingStarAt = t + 3.5 + Math.random() * 3.0;
+          scene3D.shootingStars.push({
+            x: w * (0.15 + Math.random() * 0.55),
+            y: h * (0.05 + Math.random() * 0.24),
+            vx: 5.5 + Math.random() * 3.0,
+            vy: 2.2 + Math.random() * 1.4,
+            len: 70 + Math.random() * 45,
+            life: 1.0
+          });
+        }
+
+        for (let i = scene3D.shootingStars.length - 1; i >= 0; i--) {
+          const sh = scene3D.shootingStars[i];
+          sh.x += sh.vx;
+          sh.y += sh.vy;
+          sh.life -= 0.022;
+          if (sh.life <= 0) {
+            scene3D.shootingStars.splice(i, 1);
+            continue;
+          }
+          const spd = Math.hypot(sh.vx, sh.vy) || 1;
+          const tx = sh.x - (sh.vx / spd) * sh.len;
+          const ty = sh.y - (sh.vy / spd) * sh.len;
+          const tailGrad = ctx.createLinearGradient(sh.x, sh.y, tx, ty);
+          tailGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * sh.life).toFixed(3)})`);
+          tailGrad.addColorStop(0.35, `rgba(147, 197, 253, ${(0.5 * sh.life).toFixed(3)})`);
+          tailGrad.addColorStop(1, 'rgba(147, 197, 253, 0)');
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = tailGrad;
+          ctx.lineWidth = 1.8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(sh.x, sh.y);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+          drawVectorGlint('white', sh.x, sh.y, 2.5, sh.life);
+        }
+
+        const data = scene3D.cakeData;
+        if (!data) return;
+
+        // 4. 收集可透视深度排序的高清矢量 3D 星点
+        const drawList = [];
+
+        const pushProjected = (p, rotYOverride = scene3D.rotY, twinkleAmt = 0.16) => {
+          const proj = project3D(p.x, p.y, p.z, scene3D.rotX, rotYOverride, fov, cx, cy, scaleFactor);
+          if (!proj.visible) return null;
+          const depthFade = clamp(1.18 - (proj.depth + 220) / 480, 0.32, 1.05);
+          const pulse = 1 - twinkleAmt + twinkleAmt * (0.5 + 0.5 * Math.sin(t * 2.8 + (p.phase || 0)));
+          const r = p.size * proj.pScale * (p.glint ? 0.85 : 0.72);
+          const a = (p.alpha ?? 0.9) * pulse * depthFade;
+          drawList.push({
+            sx: proj.sx,
+            sy: proj.sy,
+            depth: proj.depth,
+            r,
+            a,
+            sprite: p.sprite,
+            glint: Boolean(p.glint),
+            bright: proj.depth < 0 || p.role === 'garland' || p.role === 'cream' || p.role === 'candle'
+          });
+          return proj;
+        };
+
+        for (const p of data.cakeParticles) {
+          pushProjected(p, scene3D.rotY, 0.15);
+        }
+
+        for (const p of data.ringParticles) {
+          const orbitAngle = scene3D.rotY + t * (p.speed || 0.1);
+          pushProjected(p, orbitAngle, 0.22);
+        }
+
+        for (const p of data.candleParticles) {
+          pushProjected(p, scene3D.rotY, 0.12);
+        }
+
+        for (const b of scene3D.bokehDots) {
+          const driftY = b.y + Math.sin(t * 0.6 + b.phase) * 14;
+          const proj = project3D(b.x, driftY, b.z, scene3D.rotX * 0.5, scene3D.rotY * 0.4 + t * 0.03, fov, cx, cy, scaleFactor);
+          if (proj.visible) {
+            const a = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.8 + b.phase));
+            drawList.push({
+              sx: proj.sx,
+              sy: proj.sy,
+              depth: proj.depth,
+              r: b.size * proj.pScale * 0.8,
+              a,
+              sprite: b.sprite,
+              glint: Boolean(b.glint),
+              bright: true
+            });
+          }
+        }
+
+        // 5. 蛋糕上方 C ✦ Y ✦ X 锐利流光星座粒子字效
+        const cyxList = [];
+        const cyxYaw = clamp(Math.sin(scene3D.rotY) * 0.14, -0.16, 0.16);
+        for (const pt of scene3D.cyxPoints) {
+          const wave = 0.5 + 0.5 * Math.sin(t * 2.4 - pt.colNorm * 5.2);
+          const floatY = pt.y + Math.sin(t * 1.9 + pt.phase) * 1.1;
+          const proj = project3D(pt.x, floatY, pt.z, scene3D.rotX * 0.3, cyxYaw, fov, cx, cy, scaleFactor);
+          if (proj.visible) {
+            const lum = pt.isWing ? (0.52 + 0.48 * wave) : (0.78 + 0.22 * wave);
+            const szScale = pt.glint ? (0.95 + 0.25 * wave) : (0.76 + 0.14 * wave);
+            cyxList.push({
+              sx: proj.sx,
+              sy: proj.sy,
+              r: pt.size * proj.pScale * szScale,
+              a: lum,
+              sprite: wave > 0.90 && !pt.isWing && pt.sprite !== 'white' ? 'white' : pt.sprite,
+              glint: Boolean(pt.glint)
+            });
+          }
+        }
+
+        // 绘制深度排序后的高清矢量蛋糕与星环粒子
+        drawList.sort((a, b) => b.depth - a.depth);
+        for (const item of drawList) {
+          if (item.glint) {
+            drawVectorGlint(item.sprite, item.sx, item.sy, item.r, item.a);
+          } else {
+            drawCrispStar(item.sprite, item.sx, item.sy, item.r, item.a, item.bright);
+          }
+        }
+
+        // 绘制蛋糕上方高清矢量 C ✦ Y ✦ X 星座字效
+        for (const item of cyxList) {
+          if (item.glint) {
+            drawVectorGlint(item.sprite, item.sx, item.sy, item.r, item.a);
+          } else {
+            drawCrispStar(item.sprite, item.sx, item.sy, item.r, item.a, true);
+          }
+        }
+
+        // 6. 五支蜡烛锐利矢量泪滴火焰与火星 / 熄灭余烟
+        if (appState.candleLit) {
+          appState.flameScale += (1 - appState.flameScale) * 0.15;
+        } else {
+          appState.flameScale *= 0.86;
+        }
+
+        scene3D.flameHits = [];
+        for (let ci = 0; ci < data.candles.length; ci++) {
+          const cd = data.candles[ci];
+          const anchor = project3D(cd.x, cd.topY - 12, cd.z, scene3D.rotX, scene3D.rotY, fov, cx, cy, scaleFactor);
+          if (anchor.visible) {
+            scene3D.flameHits.push({ x: anchor.sx, y: anchor.sy });
+          }
+
+          if (appState.flameScale > 0.04) {
+            const baseProj = project3D(cd.x, cd.topY - 1, cd.z, scene3D.rotX, scene3D.rotY, fov, cx, cy, scaleFactor);
+            if (baseProj.visible) {
+              const fs = appState.flameScale * (cd.isHero ? 1.0 : 0.74) * baseProj.pScale;
+              const sway = (Math.sin(t * 9.5 + ci * 1.4) * 2.2 + Math.cos(t * 14 + ci) * 0.9) * fs;
+              const fh = 26 * fs;
+              const fw = 5.6 * fs;
+
+              // 极轻微的烛火暖光晕（仅用于火苗本身）
+              const haloR = 16 * fs;
+              ctx.globalCompositeOperation = 'lighter';
+              ctx.globalAlpha = clamp(0.32 * appState.flameScale, 0, 1);
+              ctx.drawImage(haloSprites.gold, baseProj.sx - haloR, baseProj.sy - fh * 0.55 - haloR, haloR * 2, haloR * 2);
+
+              // 锐利矢量火焰外焰 + 内核
+              ctx.globalCompositeOperation = 'source-over';
+              ctx.globalAlpha = clamp(0.95 * appState.flameScale, 0, 1);
+              drawFlameTeardrop(baseProj.sx, baseProj.sy, fh, fw, sway, '#fb923c');
+              drawFlameTeardrop(baseProj.sx, baseProj.sy - 1 * fs, fh * 0.74, fw * 0.64, sway * 0.78, '#fde047');
+              drawFlameTeardrop(baseProj.sx, baseProj.sy - 2 * fs, fh * 0.44, fw * 0.34, sway * 0.5, '#ffffff');
+            }
+
+            if (appState.candleLit && Math.random() < (cd.isHero ? 0.28 : 0.1)) {
+              spawnFlameSpark(cd);
+            }
+          }
+        }
+
+        // 更新火星粒子（锐利矢量火花）
+        for (let i = scene3D.flameSparks.length - 1; i >= 0; i--) {
+          const sp = scene3D.flameSparks[i];
+          sp.x += sp.vx + Math.sin(t * 5 + i) * 0.14;
+          sp.y += sp.vy;
+          sp.z += sp.vz;
+          sp.life -= sp.decay;
+          if (sp.life <= 0) {
+            scene3D.flameSparks.splice(i, 1);
+            continue;
+          }
+          const proj = project3D(sp.x, sp.y, sp.z, scene3D.rotX, scene3D.rotY, fov, cx, cy, scaleFactor);
+          if (proj.visible) {
+            drawCrispStar(sp.sprite, proj.sx, proj.sy, sp.size * proj.pScale * 0.75, sp.life * 0.95, true);
+          }
+        }
+
+        // 更新吹灭后的清晰星烟
+        for (let i = scene3D.smokeParticles.length - 1; i >= 0; i--) {
+          const sm = scene3D.smokeParticles[i];
+          sm.x += sm.vx + Math.sin(t * 3.5 + i) * 0.22;
+          sm.y += sm.vy;
+          sm.z += sm.vz;
+          sm.size += 0.03;
+          sm.life -= sm.decay;
+          if (sm.life <= 0) {
+            scene3D.smokeParticles.splice(i, 1);
+            continue;
+          }
+          const proj = project3D(sm.x, sm.y, sm.z, scene3D.rotX, scene3D.rotY, fov, cx, cy, scaleFactor);
+          if (proj.visible) {
+            drawCrispStar(sm.sprite, proj.sx, proj.sy, sm.size * proj.pScale * 0.45, sm.life * 0.42, true);
+          }
+        }
+
+        // 7. 屏幕空间锐利拖尾烟花粒子
+        for (let i = scene3D.fireworkSparks.length - 1; i >= 0; i--) {
+          const fw = scene3D.fireworkSparks[i];
+          fw.prevX = fw.x;
+          fw.prevY = fw.y;
+          fw.x += fw.vx;
+          fw.y += fw.vy;
+          fw.vx *= 0.988;
+          fw.vy = fw.vy * 0.988 + 0.016;
+          fw.life -= fw.decay;
+          if (fw.life <= 0) {
+            scene3D.fireworkSparks.splice(i, 1);
+            continue;
+          }
+          const pal = STAR_COLORS[fw.sprite] || STAR_COLORS.white;
+          ctx.globalAlpha = clamp(fw.life * 0.85, 0, 1);
+          ctx.strokeStyle = pal.bright;
+          ctx.lineWidth = Math.max(1.2, fw.size * 0.52 * fw.life);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(fw.x - fw.vx * 3.8, fw.y - fw.vy * 3.8);
+          ctx.lineTo(fw.x, fw.y);
+          ctx.stroke();
+
+          if (fw.glint) {
+            drawVectorGlint(fw.sprite, fw.x, fw.y, fw.size * 0.85, fw.life);
+          } else {
+            drawCrispStar(fw.sprite, fw.x, fw.y, fw.size * 0.56, fw.life, true);
+          }
+        }
+
+        appState.rafId = requestAnimationFrame(renderStarryFrame);
+      }
+
+      // 拖拽旋转与点击交互
+      dom.canvas.addEventListener('pointerdown', (e) => {
+        if (appState.scene !== 'starry') return;
+        scene3D.dragging = true;
+        scene3D.pointerId = e.pointerId;
+        scene3D.lastX = e.clientX;
+        scene3D.lastY = e.clientY;
+        scene3D.travelDist = 0;
+        dom.canvas.setPointerCapture(e.pointerId);
+      });
+
+      dom.canvas.addEventListener('pointermove', (e) => {
+        if (!scene3D.dragging || e.pointerId !== scene3D.pointerId) return;
+        const dx = e.clientX - scene3D.lastX;
+        const dy = e.clientY - scene3D.lastY;
+        scene3D.lastX = e.clientX;
+        scene3D.lastY = e.clientY;
+        scene3D.travelDist += Math.hypot(dx, dy);
+
+        scene3D.rotY += dx * 0.006;
+        scene3D.rotX = clamp(scene3D.rotX + dy * 0.0045, -0.34, 0.54);
+        scene3D.velY = clamp(dx * 0.0018, -0.035, 0.035);
+        scene3D.velX = clamp(dy * 0.0014, -0.02, 0.02);
+
+        if (scene3D.travelDist > 10 && !appState.hasDragged) {
+          appState.hasDragged = true;
+          dom.dragHint.classList.remove('is-visible');
+        }
+      });
+
+      function endCanvasDrag(e) {
+        if (!scene3D.dragging || e.pointerId !== scene3D.pointerId) return;
+        scene3D.dragging = false;
+        try {
+          dom.canvas.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+
+        if (scene3D.travelDist < 9) {
+          // 轻点判定：点中烛火则吹灭蜡烛；否则随时点击星空任意处放烟花
+          const hitFlame = scene3D.flameHits.some((f) => Math.hypot(e.clientX - f.x, e.clientY - f.y) < 58);
+          if (appState.candleLit && hitFlame) {
+            blowCandle();
+          } else {
+            const burst = createFireworkBurst(e.clientX, e.clientY, ['gold', 'pink', 'cyan', 'violet'], Math.random() > 0.72);
+            scene3D.fireworkSparks.push(...burst);
+          }
+        }
+      }
+
+      dom.canvas.addEventListener('pointerup', endCanvasDrag);
+      dom.canvas.addEventListener('pointercancel', endCanvasDrag);
+
+      // --- 核心状态切换函数（幂等保护） ---
+      function enterStarryScene() {
+        if (appState.scene === 'starry' || appState.transitioning) return;
+        appState.transitioning = true;
+
+        revealCenterGreeting();
+        appState.cardNodes.forEach((c) => c.classList.add('is-dispersing'));
+        dom.btnEnter.classList.remove('is-visible');
+        dom.centerCard.classList.add('is-glow-transition');
+        dom.curtain.classList.add('is-active');
+        dom.badge.classList.add('is-starry');
+
+        setTimeout(() => {
+          dom.sceneHeart.classList.add('is-hidden');
+          dom.sceneHeart.setAttribute('aria-hidden', 'true');
+          dom.sceneStarry.setAttribute('aria-hidden', 'false');
+
+          appState.scene = 'starry';
+          appState.transitioning = false;
+          appState.candleLit = true;
+          appState.flameScale = 1;
+          scene3D.smokeParticles = [];
+          scene3D.fireworkSparks = [];
+          scene3D.flameSparks = [];
+          scene3D.shootingStars = [];
+          scene3D.nextShootingStarAt = 1.4;
+
+          initStarryGeometry();
+          dom.sceneStarry.classList.add('is-active');
+          dom.btnBlow.classList.remove('is-hidden');
+          dom.wishCard.classList.remove('is-visible');
+          dom.fireworkTip.classList.remove('is-visible');
+          dom.dragHint.classList.add('is-visible');
+
+          clearTimeout(appState.dragHintTimer);
+          appState.dragHintTimer = setTimeout(() => {
+            dom.dragHint.classList.remove('is-visible');
+          }, 4800);
+
+          if (appState.rafId) cancelAnimationFrame(appState.rafId);
+          appState.rafId = requestAnimationFrame(renderStarryFrame);
+        }, 720);
+      }
+
+      function blowCandle() {
+        if (appState.scene !== 'starry' || !appState.candleLit) return;
+        appState.candleLit = false;
+        dom.btnBlow.classList.add('is-hidden');
+        dom.dragHint.classList.remove('is-visible');
+
+        const candles = scene3D.cakeData ? scene3D.cakeData.candles : [{ x: 0, z: 0, baseY: -106, topY: -164, isHero: true }];
+        spawnBlowSmoke(candles);
+        launchFireworkShow();
+
+        clearTimeout(appState.wishCardTimer);
+        appState.wishCardTimer = setTimeout(() => {
+          if (appState.scene !== 'starry' || appState.candleLit) return;
+          dom.wishCard.classList.add('is-visible');
+          dom.fireworkTip.classList.add('is-visible');
+        }, 1150);
+      }
+
+      function relightCandle() {
+        if (appState.scene !== 'starry' || appState.candleLit) return;
+        clearTimers(appState.starryTimers);
+        clearTimeout(appState.wishCardTimer);
+
+        appState.candleLit = true;
+        appState.flameScale = 0.25;
+        dom.wishCard.classList.remove('is-visible');
+        dom.fireworkTip.classList.remove('is-visible');
+        dom.btnBlow.classList.remove('is-hidden');
+      }
+
+      function replayHeartScene() {
+        if (appState.transitioning) return;
+        clearTimers(appState.starryTimers);
+        clearTimeout(appState.wishCardTimer);
+        clearTimeout(appState.dragHintTimer);
+
+        if (appState.rafId) {
+          cancelAnimationFrame(appState.rafId);
+          appState.rafId = null;
+        }
+
+        appState.scene = 'heart';
+        appState.candleLit = true;
+        appState.flameScale = 1;
+        dom.sceneStarry.classList.remove('is-active');
+        dom.sceneStarry.setAttribute('aria-hidden', 'true');
+        dom.wishCard.classList.remove('is-visible');
+        dom.fireworkTip.classList.remove('is-visible');
+        dom.curtain.classList.remove('is-active');
+        dom.badge.classList.remove('is-starry');
+
+        dom.sceneHeart.classList.remove('is-hidden');
+        dom.sceneHeart.setAttribute('aria-hidden', 'false');
+        buildHeartCards(false);
+      }
+
+      dom.btnEnter.addEventListener('click', enterStarryScene);
+      dom.btnBlow.addEventListener('click', blowCandle);
+      dom.btnRelight.addEventListener('click', relightCandle);
+      dom.btnReplay.addEventListener('click', replayHeartScene);
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (appState.scene === 'heart') {
+            repositionHeartCards();
+          } else {
+            initStarryGeometry();
+          }
+        }, 120);
+      });
+
+      // 启动第一幕
+      buildHeartCards(false);
+    })();
+  </script>
+</body>
+</html>
